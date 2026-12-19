@@ -3,7 +3,7 @@
 
 [proje]
 ad = "proje-sablonu"
-asama = "yapim"             # kesif | yapim — KEŞİF: fikir/araştırma/danışma/tasarım, süre tavanı yok, ürün nabzı kapısı ATLANDI; YAPIM'a geçiş insanın "başla" sözüyle (tarih DURUM karar günlüğüne)
+asama = "yapim"             # kesif | yapim | beklemede — KEŞİF: fikir/araştırma/danışma/tasarım, süre tavanı yok, ürün nabzı kapısı ATLANDI; YAPIM'a geçiş insanın "başla" sözüyle; BEKLEMEDE: insan dondurdu, nabız ATLANDI (her geçiş tarihiyle DURUM karar günlüğüne)
 profil = "yazilim"          # profiller/<ad>.md ; ikinci profil gerekirse: profil2 = "tasarim"
 mod = "NORMAL"              # NORMAL | KRİTİK (para/hukuk/güvenlik → yalnız TESLİM'de denetim turu 2; KUR/altyapıda tek tur)
 
@@ -27,3 +27,6 @@ karmasiklik_tavan = 15
 belge_kod_oran_tavan = 0    # 0 = kapalı: bu deponun ürünü belgedir; kod projesinde 1.0
 nabiz_gun_tavan = 7
 taban_dosya_ihlal = 0       # dondurulmuş taban: bugünkü ihlal sayısı; bir fazlası kırmızı
+durum_bayt_tavan = 32000    # DURUM.md her oturum açılışında okunur; taşınca: python araclar/bakim.py (kuru koşu) → --yaz
+devir_bayt_tavan = 2000     # DURUM.md'deki tek DEVİR bloğu: sayaç · aşama/boş kutular · açılış cümlesi
+dilim_bayt_tavan = 8000     # DILIM.md tek sayfa (K6)

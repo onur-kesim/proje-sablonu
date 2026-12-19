@@ -1,6 +1,25 @@
 # CHANGELOG
 Biçim: Keep a Changelog. Her git etiketi bir bölüm; [Unreleased] altı bir sonraki etiketi bekler.
 
+## [0.4.0] — 2026-12-20
+GENEL ESASLAR v2.2 → v2.3. Bundan sonra iki numara birlikte yazılır: çekirdek bloğun sürümü (v2.x, yalnız blok metni değişince artar) ve deponun etiketi (v0.x.y).
+### Eklendi
+- `hafıza boyutu` kapısı (`araclar/bakim.py`, `kapilar.py` çağırır): `DURUM.md` ≤ 32.000 bayt · tek DEVİR bloğu ≤ 2.000 bayt · `DILIM.md` ≤ 8.000 bayt; eşikler `proje.toml [kapilar]`, yazılmazsa bu varsayılanlar; CRLF ve LF aynı ölçülür. Sebep (ölçüldü 19 Ara 2026, yedi şablonlu proje): DURUM.md 336 / 279 / 195 / 127 KB'a çıkmış, eski DEVİR blokları silinmeden birikmiş (46 / 21 / 17 blok), DILIM.md bir projede 55 KB. Kurallar yazılıydı (v2.2: "DEVİR yalnız sayaç, aşama, açılış cümlesi"; K6: "DILIM ≤ 1 sayfa") ama hiçbir kapı ölçmüyordu; dosya her oturum açılışında okunuyor.
+- `araclar/bakim.py`: kuru koşu varsayılan; `--yaz` ile eski DEVİR bloklarını `belgeler/arsiv/DURUM-ARSIV.md`'ye, tavan aşılıyorsa en eski kararları `belgeler/arsiv/KARAR-<yıl>.md`'ye taşır (son 10 karar kalır, tavanın %80'ine iner); `--bolum "<önek>"` projeye özgü bölümleri de taşır; `blok <şablon CLAUDE.md>` çekirdek bloğu günceller. Hiçbir satır silinmez. Ölçüm: dört gerçek DURUM.md kopyasında eksik satır 0, ikinci koşu değişiklik yok.
+- Altın küme 21 → 35 vaka (13 yeni `H` vakası + `beklemede_atlandi`). On iki mutant koşuldu: on biri öz-testi kırmızıya çevirdi, biri (bloksuz dosyayı reddetmeme) betiği çökertti (çıkış ≠ 0). İlk turda kör çıkan bir mutant (tavan altındaki dosyada da günlüğü kesme) için `arsiv_temiz_kalir` vakası sıkılaştırıldı, sonra kırmızı yaktı.
+- `asama = "beklemede"`: nabız kapısı ATLANDI. Sebep (ölçüldü 19 Ara 2026): iki YAPIM projesinin son commit'i 50 günden eski; dondurulmuş proje her açılışta yanlış kırmızı yakıyordu.
+- DÜZEN satırı (`CLAUDE.md` PROJE-ÖZEL) ve `profiller/_KOORDINATOR.md` düzen eki: Claude Projects'in koordinatörlü sürümünde açılan proje için sekiz madde + dört KUR kutusu. Klasik projede hiçbir şey değişmez.
+- KURULUM.md: "DÜZEN: klasik mi, koordinatörlü mü" ve "Mevcut projeyi bu sürüme çek (dört adım)".
+### Değiştirildi
+- Çekirdek blok (8.477 → 8.497 bayt, tavan 8.500): §1'e "tek DEVİR (eskisi tutulmaz)" ve "taşanı `araclar/bakim.py` arşive indirir"; §3'e BEKLEMEDE.
+- Yer açmak için çekirdekten ÇIKARILAN dört cümle (hepsi başka yerde yazılı): §1 "Komutlar `proje.toml`'da ve README'de aynıdır." (PROJE-ÖZEL KOMUTLAR başlığında ve `proje.toml` ilk satırında) · §3 "KUR listesi İŞLEYİŞ'te durur, doldukça kapanır." (KUR LİSTESİ başlığında) · §5 başındaki "Üreten ≠ denetleyen." (§7 D3'te) · §5 sonundaki "kopyala-yapıştır yok" (aynı cümlenin ilk yarısı söylüyor).
+- KUR listesi: DÜZEN kutusu, `profiller/` klasörünün projeden silinmesi, `hafıza boyutu` PASS kutusu.
+- `DURUM.md` ve `DILIM.md` iskeletlerine boyut kuralını söyleyen tek satırlık not; karar günlüğü ilk satırı etiketi ve blok sürümünü birlikte yazar.
+- `kapilar.py` 399 satırda kaldı (tavan 400): üç yerde satır birleştirildi, davranış değişmedi.
+### NE ÖLÇÜLEMEDİ
+- Windows'ta `bakim.py --yaz` (CRLF'li gerçek dosya): yalnız birim vakası var (`temiz_crlf`); CI'ın `kapilar-windows` bacağı öz-testi koşar, gerçek dosya yazımını koşmaz.
+- Koordinatörlü ek gerçek projede; hafiza-kur'lu projede arşivleme.
+
 ## [0.3.2] — 2026-11-01
 ### Düzeltildi
 - `araclar/kapilar.py` belge/kod oranı: `CLAUDE.md`'de yalnız `# PROJE-ÖZEL` başlığından sonrası sayılır; ortak blok + profil şablon metnidir, projede değiştirilemez. Başlık yoksa dosyanın tamamı sayılır (eski projeler bozulmaz). Altın küme 18 → 21 vaka: şablon 200 + proje-özel 10 satır / kod 100 → PASS; proje-özel 200 / kod 100 → FAIL; başlıksız 200 / kod 100 → FAIL. Mutant (başlık kesmeyi kapat) `temiz_sablon_payi`'ni kırmızıya çevirdi.
