@@ -12,7 +12,7 @@
 - Genel esasların gerekçe dosyası (hangi kural hangi ölçümden doğdu): şablonda değil, sahibinin arşivinde.
 - KEŞİF aşamasının otomatik kapısı yok: ESAS KARARI kutuları elle kapanır; `kapilar.py` yalnız `asama` değerini doğrular ve nabzı atlar.
 - `bakim.py` açık DEVİR bloğunu ve bölüm gövdelerini KISALTMAZ: yalnız eski DEVİR bloklarını, adı verilen bölümleri ve en eski kararları arşive taşır; kalan fazlalık elle indirilir (KURULUM.md, dördüncü adım).
-- Koordinatörlü düzen eki (`profiller/_KOORDINATOR.md`) Anthropic'in belgesinden yazıldı (okundu 19 Ara 2026, beta); gerçek bir koordinatörlü projede uçtan uca **ölçülmedi** (ÖLÇÜLEMEDİ). Kolların depodaki `CLAUDE.md`'yi yüklediği belgede yazıyor; kişisel ayarlardaki talimatın kollara gidip gitmediği ÖLÇÜLEMEDİ.
+- Koordinatörlü düzen eki (`profiller/_KOORDINATOR.md`) Anthropic'in belgesinden yazıldı (okundu 19 Ara 2026, beta); ilk gerçek kurulum 20 Ara 2026'da yerel kolla yapıldı (ek oturdu, CI yeşil); **bulut kolunun** depoyu ve `CLAUDE.md`'yi okuduğu henüz ölçülmedi (ÖLÇÜLEMEDİ). Kolların depodaki `CLAUDE.md`'yi yüklediği belgede yazıyor; kişisel ayarlardaki talimatın kollara gidip gitmediği ÖLÇÜLEMEDİ.
 - hafiza-kur kurulu projede `bakim.py` arşivlemesi **ölçülmedi**; o projede önce hafiza-kur'un kendi arşiv yolu denenir.
 - Dal koruması GitHub Free planında private depolarda zorlanmaz: PR + CI kuralı orada yazılı kuraldır, kilit değildir (public depoda kilittir).
 
