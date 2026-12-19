@@ -1,6 +1,7 @@
 # DILIM — `<ad>`     açıldı: `<tarih>` · aşama: `<KEŞİF | YAP | DOĞRULA | TESLİM>` · sürüm dilimi: HAYIR
 Hedef: `<uçtan uca çalışan tek parça — ilk dilim yürüyen iskelettir, ≤7 gün>`
 Kabul: `<koşan test ya da ölçülebilir sonuç; düzyazı değil>`
+<!-- Tek sayfa (K6): tavan proje.toml [kapilar] dilim_bayt_tavan, kapı `hafıza boyutu` ölçer. Kanıt dökümü buraya değil PR'a / `kanit/`'a; dilim bitince Sonuç README'ye iner, dosya iskelete sıfırlanır. -->
 
 ## ESAS KARARI (yalnız AŞAMA: KEŞİF — süre tavanı yok; hepsi dolunca insan "başla" der → YAPIM, bu bölüm silinir)
 - [ ] NE: tek paragraf — kim için, hangi sorun, neden şimdi (`belgeler/kesif/`)
@@ -18,7 +19,7 @@ Kabul: `<koşan test ya da ölçülebilir sonuç; düzyazı değil>`
 <!-- profilin YAP ekleri buraya -->
 
 ## DOĞRULA
-- [ ] otomatik kapılar yeşil (CI: kapilar + kor-kapi; git'siz projede `python -B araclar/kapilar.py`)
+- [ ] otomatik kapılar yeşil (CI: kapilar + kor-kapi; git'siz projede `python -B araclar/kapilar.py`) — `hafıza boyutu` dahil
 - [ ] bağımsız denetim koştu — ayrı bağlam, salt-okunur (rapor: DENETİM)
 - [ ] NE ÖLÇÜLEMEDİ yazıldı (boş olamaz)
 <!-- profilin DOĞRULA ekleri buraya -->

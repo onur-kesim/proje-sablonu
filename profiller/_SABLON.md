@@ -1,4 +1,4 @@
-<!-- PROFİL: <ad> v1.0 — bu dosya KUR'da CLAUDE.md'ye kopyalanır. ≤2.000 bayt. Sekiz başlık zorunlu, sırası sabit. Yalnız DARALTIR: çekirdek kutusu silemez, aşama ekleyemez, beşinci dosya icat edemez. İki profilde sert olan kazanır. -->
+<!-- PROFİL: <ad> v1.0 — bu dosya KUR'da CLAUDE.md'ye kopyalanır. ≤2.000 bayt. Sekiz başlık zorunlu, sırası sabit. Yalnız DARALTIR: çekirdek kutusu silemez, aşama ekleyemez, beşinci dosya icat edemez. İki profilde sert olan kazanır. (`_KOORDINATOR.md` profil değildir: düzen ekidir, yalnız koordinatörlü projede profilin altına eklenir.) -->
 # PROFİL — `<AD>`
 ## 1. NE
 `<Hangi projeler bu profile girer, ≤2 satır>`

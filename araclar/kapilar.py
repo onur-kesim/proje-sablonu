@@ -18,9 +18,10 @@ import subprocess
 import sys
 import time
 
-KOD_UZANTI = {'.py', '.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.dart', '.kt', '.kts', '.java',
-              '.go', '.rs', '.swift', '.cs', '.rb', '.php', '.c', '.cc', '.cpp', '.h', '.hpp',
-              '.vue', '.svelte'}
+import bakim  # hafıza boyutu kapısı + vakaları; iki dosya birlikte kopyalanır
+
+KOD_UZANTI = {'.py', '.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.dart', '.kt', '.kts', '.java', '.go', '.rs',
+              '.swift', '.cs', '.rb', '.php', '.c', '.cc', '.cpp', '.h', '.hpp', '.vue', '.svelte'}
 SIR_DESENLERI = [
     ('AWS erişim anahtarı', re.compile(r'\bAKIA[0-9A-Z]{16}\b')),
     ('özel anahtar bloğu', re.compile(r'-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----')),
@@ -124,6 +125,7 @@ def python_karmasiklik(metin):
 
 
 PROJE_OZEL_BASLIK = re.compile(r'^# PROJE-ÖZEL\s*$', re.MULTILINE)
+DURGUN_ASAMA = {'kesif': 'KEŞİF aşaması', 'beklemede': 'BEKLEMEDE (insan dondurdu)'}  # bu aşamalarda nabız ölçülmez
 
 
 def belge_satiri(rel_yol, metin):
@@ -136,9 +138,7 @@ def belge_satiri(rel_yol, metin):
 
 
 def belge_kod_orani(belge_satir, kod_satir):
-    if kod_satir == 0:
-        return None
-    return belge_satir / kod_satir
+    return belge_satir / kod_satir if kod_satir else None
 
 
 def nabiz_gun(log_metni, desenler, simdi):
@@ -234,6 +234,8 @@ def altin_kume():
     vakalar.append(('bozuk_yapim_nabiz', nabiz_hukmu('yapim', 30, 7) == 'FAIL', True, 'D nabız YAPIM 30 gün'))
     vakalar.append(('kesif_nabiz_yakmaz', nabiz_hukmu('kesif', 30, 7) == 'FAIL', False, 'D KEŞİF yanlış-pozitif'))
     vakalar.append(('kesif_atlandi', nabiz_hukmu('kesif', 30, 7) == 'ATLANDI', True, 'D KEŞİF: ATLANDI, PASS değil'))
+    vakalar.append(('beklemede_atlandi', nabiz_hukmu('beklemede', 30, 7) == 'ATLANDI', True, 'D BEKLEMEDE: ATLANDI'))
+    vakalar += bakim.vakalar()
     komut, sade, kok = _utf8_basan_komut(), _utf8_basan_komut(gecersiz=False), os.path.dirname(os.path.abspath(__file__))
     vakalar.append(('bozuk_cp1254_okuma', _cp1254_altinda(lambda: _eski_okuyucu(sade, kok)) is None, True, 'W cp1254 okuma'))
     okuma = _cp1254_altinda(lambda: kapi_komut('cp1254', komut, kok))
@@ -265,9 +267,7 @@ def kapi_komut(ad, komut, kok):
 
 
 def kapi_kod_sagligi(kok, izlenen, desenler, cfg):
-    tavan_s = cfg.get('dosya_satir_tavan', 400)
-    tavan_k = cfg.get('karmasiklik_tavan', 15)
-    taban = cfg.get('taban_dosya_ihlal', 0)
+    tavan_s, tavan_k, taban = cfg.get('dosya_satir_tavan', 400), cfg.get('karmasiklik_tavan', 15), cfg.get('taban_dosya_ihlal', 0)
     ihlal, olculemedi = [], 0
     for d in izlenen:
         if os.path.splitext(d)[1] not in KOD_UZANTI or not eslesir(d, desenler):
@@ -282,8 +282,7 @@ def kapi_kod_sagligi(kok, izlenen, desenler, cfg):
         else:
             olculemedi += 1
     kanit = f'{len(ihlal)} ihlal (taban {taban})' + (f' · {olculemedi} dosyada karmaşıklık ÖLÇÜLEMEDİ (yalnız Python ölçülür)' if olculemedi else '')
-    if ihlal:
-        kanit += ' · ' + '; '.join(ihlal[:5])
+    kanit += ' · ' + '; '.join(ihlal[:5]) if ihlal else ''
     return ('kod sağlığı', 'FAIL' if len(ihlal) > taban else 'PASS', kanit)
 
 
@@ -311,16 +310,16 @@ def kapi_oran(kok, izlenen, urun, cfg):
 
 
 def nabiz_hukmu(asama, gun, tavan):
-    """KEŞİF'te nabız ölçülmez (fikir aşaması süresizdir; K1-K2-K8 işlemez); YAPIM'da tavanı aşan gün FAIL."""
-    if asama == 'kesif':
+    """KEŞİF'te (süresiz fikir aşaması) ve BEKLEMEDE'de (insan dondurdu) nabız ölçülmez; YAPIM'da tavanı aşan gün FAIL."""
+    if asama in DURGUN_ASAMA:
         return 'ATLANDI'
     return 'FAIL' if gun > tavan else 'PASS'
 
 
 def kapi_nabiz(kok, urun, cfg, asama='yapim'):
     tavan = cfg.get('nabiz_gun_tavan', 7)
-    if asama == 'kesif':
-        return ('ürün nabzı', 'ATLANDI', 'KEŞİF aşaması: süre tavanı yok (proje.toml [proje] asama)')
+    if asama in DURGUN_ASAMA:
+        return ('ürün nabzı', 'ATLANDI', f'{DURGUN_ASAMA[asama]}: süre tavanı yok (proje.toml [proje] asama)')
     try:
         log = subprocess.run(['git', 'log', '--pretty=format:%ct', '--name-only'], cwd=kok,
                              capture_output=True, text=True, encoding='utf-8', errors='replace', check=True).stdout
@@ -344,13 +343,14 @@ def kapilari_kos(kok, cfg):
     k = cfg.get('kapilar', {})
     komutlar = cfg.get('komutlar', {})
     asama = cfg.get('proje', {}).get('asama', 'yapim')
-    sonuclar = [('aşama', 'PASS' if asama in ('kesif', 'yapim') else 'FAIL', f'proje.toml [proje] asama = {asama!r} (kesif | yapim)')]
+    sonuclar = [('aşama', 'PASS' if asama in ('kesif', 'yapim', 'beklemede') else 'FAIL', f'proje.toml [proje] asama = {asama!r} (kesif | yapim | beklemede)')]
     sonuclar += [kapi_komut(ad, komutlar.get(ad, ''), kok) for ad in ('kur', 'test', 'lint', 'build')]
     sonuclar.append(kapi_kod_sagligi(kok, izlenen, urun.get('desen', []), k))
     sonuclar.append(kapi_sir(kok, izlenen))
     sonuclar.append(kapi_oran(kok, izlenen, urun, k))
     sonuclar.append(kapi_nabiz(kok, urun, k, asama))
     sonuclar.append(kapi_kanit(izlenen, urun))
+    sonuclar.append(bakim.kapi(kok, k))
     return sonuclar
 
 
