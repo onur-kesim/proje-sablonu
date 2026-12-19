@@ -1,6 +1,11 @@
 # CHANGELOG
 Biçim: Keep a Changelog. Her git etiketi bir bölüm; [Unreleased] altı bir sonraki etiketi bekler.
 
+## [0.4.1] — 2026-12-20
+### Değiştirildi
+- `profiller/_KOORDINATOR.md` v1.0 → v1.1. Sebep (ölçüldü 20 Ara 2026, ilk gerçek koordinatörlü kurulum): bulut oturumu depoya erişemedi ("add_repo: no access") çünkü Claude GitHub App depoya açılmamıştı; iş yerel kolda yapıldı. İlk KUR kutusu artık adımı söyler (proje sahibi uygulamaya bu depoyu açar, bulut kolunun `CLAUDE.md`'yi okuduğu ölçülür) ve yalnız yerelde çalışacak proje için `ATLANDI` yolunu verir. Madde 3: en çok 3 **bulut** kolu, yerelde tek kol (yerel kollar aynı klasörü paylaşır). Madde 1: yerel kol o makinenin kişisel ayarlarını da yükler (ölçüldü: yerel kol kişisel talimatın oturum sağlığı satırını bastı).
+- Çekirdek blok değişmedi (GENEL ESASLAR v2.3). Eki kurmuş proje yalnız ek metnini yeniler.
+
 ## [0.4.0] — 2026-12-20
 GENEL ESASLAR v2.2 → v2.3. Bundan sonra iki numara birlikte yazılır: çekirdek bloğun sürümü (v2.x, yalnız blok metni değişince artar) ve deponun etiketi (v0.x.y).
 ### Eklendi
